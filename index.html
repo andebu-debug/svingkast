@@ -703,6 +703,7 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!sheetOpen()){initAudio();if(state==='ready')startSpin();else if(resultShown)reset();}});
 addEventListener('keyup',e=>{if(e.code==='Space')up();});
 
+try{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}catch(e){}
 applyLang();
 $('btnLang').onclick=()=>{lang=lang==='no'?'en':'no';store.set('svk_lang',lang);applyLang();buildCarousel();if(!$('maker').classList.contains('hidden'))renderMaker();if(!$('board').classList.contains('hidden'))openBoard();};
 buildCarousel();
